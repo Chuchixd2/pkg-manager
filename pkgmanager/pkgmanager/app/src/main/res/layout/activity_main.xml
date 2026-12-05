@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg">
+
+    <!-- HEADER -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:background="@color/bg2"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="16dp"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="PKG Manager"
+            android:textColor="@color/textPrimary"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tv_vps_dot"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="● VPS"
+            android:textColor="@color/muted"
+            android:textSize="11sp"
+            android:fontFamily="monospace"
+            android:layout_marginEnd="12dp"/>
+
+        <TextView
+            android:id="@+id/tv_ps4_dot"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="● PS4"
+            android:textColor="@color/muted"
+            android:textSize="11sp"
+            android:fontFamily="monospace"/>
+    </LinearLayout>
+
+    <!-- CONTENT -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <!-- CATÁLOGO -->
+        <LinearLayout android:id="@+id/panel_catalog"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:orientation="vertical">
+            <TextView android:id="@+id/tv_catalog_status"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:padding="12dp" android:textColor="@color/muted"
+                android:textSize="12sp" android:fontFamily="monospace"/>
+            <ProgressBar android:id="@+id/pb_catalog"
+                android:layout_width="match_parent" android:layout_height="3dp"
+                style="@style/Widget.AppCompat.ProgressBar.Horizontal"
+                android:visibility="gone"/>
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/rv_catalog"
+                android:layout_width="match_parent" android:layout_height="match_parent"/>
+        </LinearLayout>
+
+        <!-- DESCARGAS -->
+        <LinearLayout android:id="@+id/panel_downloads"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:orientation="vertical" android:visibility="gone">
+            <TextView android:id="@+id/tv_downloads_empty"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:padding="32dp" android:gravity="center"
+                android:text="Sin descargas — ve al catálogo"
+                android:textColor="@color/muted" android:textSize="13sp"/>
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/rv_downloads"
+                android:layout_width="match_parent" android:layout_height="match_parent"/>
+        </LinearLayout>
+
+        <!-- PS4 -->
+        <LinearLayout android:id="@+id/panel_ps4"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:orientation="vertical" android:padding="16dp" android:visibility="gone">
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:background="@color/bg2" android:padding="14dp"
+                android:orientation="vertical">
+                <TextView android:id="@+id/tv_ps4_ip"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:textColor="@color/textPrimary" android:textSize="13sp"
+                    android:fontFamily="monospace" android:textStyle="bold"/>
+                <TextView android:id="@+id/tv_ps4_status"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:textColor="@color/muted" android:textSize="12sp"
+                    android:layout_marginTop="4dp"/>
+            </LinearLayout>
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="LISTOS PARA INSTALAR"
+                android:textColor="@color/muted" android:textSize="11sp"
+                android:fontFamily="monospace" android:layout_marginTop="16dp"
+                android:layout_marginBottom="8dp"/>
+
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/rv_ready"
+                android:layout_width="match_parent" android:layout_height="match_parent"/>
+        </LinearLayout>
+
+        <!-- CONFIG -->
+        <LinearLayout android:id="@+id/panel_config"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:orientation="vertical" android:padding="16dp" android:visibility="gone">
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="VPS URL" android:textColor="@color/muted"
+                android:textSize="11sp" android:fontFamily="monospace"
+                android:layout_marginBottom="6dp"/>
+            <EditText android:id="@+id/et_vps_url"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:background="@color/bg2" android:textColor="@color/textPrimary"
+                android:hint="http://91.107.230.44:8082" android:textColorHint="@color/muted"
+                android:padding="12dp" android:fontFamily="monospace" android:textSize="13sp"
+                android:inputType="textUri" android:layout_marginBottom="16dp"/>
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="IP de la PS4" android:textColor="@color/muted"
+                android:textSize="11sp" android:fontFamily="monospace"
+                android:layout_marginBottom="6dp"/>
+            <EditText android:id="@+id/et_ps4_ip"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:background="@color/bg2" android:textColor="@color/textPrimary"
+                android:hint="192.168.0.181" android:textColorHint="@color/muted"
+                android:padding="12dp" android:fontFamily="monospace" android:textSize="13sp"
+                android:inputType="text" android:layout_marginBottom="20dp"/>
+
+            <Button android:id="@+id/btn_save_config"
+                android:layout_width="match_parent" android:layout_height="48dp"
+                android:text="Guardar &amp; Conectar"
+                android:backgroundTint="@color/ps4red"
+                android:textColor="@color/textPrimary"/>
+        </LinearLayout>
+
+    </FrameLayout>
+
+    <!-- BOTTOM NAV -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="58dp"
+        android:background="@color/bg2"
+        android:orientation="horizontal">
+
+        <TextView android:id="@+id/tab_catalog"
+            android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:gravity="center"
+            android:text="🎮\nTienda" android:textColor="@color/textPrimary"
+            android:textSize="10sp" android:textAlignment="center"/>
+
+        <TextView android:id="@+id/tab_downloads"
+            android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:gravity="center"
+            android:text="⬇\nDescargas" android:textColor="@color/textPrimary"
+            android:textSize="10sp" android:textAlignment="center" android:alpha="0.5"/>
+
+        <TextView android:id="@+id/tab_ps4"
+            android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:gravity="center"
+            android:text="📡\nPS4" android:textColor="@color/textPrimary"
+            android:textSize="10sp" android:textAlignment="center" android:alpha="0.5"/>
+
+        <TextView android:id="@+id/tab_config"
+            android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:gravity="center"
+            android:text="⚙\nConfig" android:textColor="@color/textPrimary"
+            android:textSize="10sp" android:textAlignment="center" android:alpha="0.5"/>
+    </LinearLayout>
+
+</LinearLayout>

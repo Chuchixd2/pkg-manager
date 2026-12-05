@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.PKGManager" parent="Theme.AppCompat.NoActionBar">
+        <item name="colorPrimary">@color/ps4red</item>
+        <item name="colorPrimaryDark">@color/bg</item>
+        <item name="colorAccent">@color/ps4red</item>
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:statusBarColor">@color/bg2</item>
+    </style>
+</resources>
